@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آن لائن تخصص فی الافتاء</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Scheherazade+New:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-dark: #1a3a2a;
+    --green-mid: #2d6a4f;
+    --green-light: #40916c;
+    --green-pale: #74c69d;
+    --gold: #d4a017;
+    --gold-light: #f0c040;
+    --cream: #fdf8ee;
+    --cream-dark: #f0e8d0;
+    --text-dark: #1a1a1a;
+    --text-mid: #3a3a3a;
+    --white: #ffffff;
+    --shadow: 0 4px 24px rgba(26,58,42,0.13);
+    --shadow-lg: 0 8px 40px rgba(26,58,42,0.18);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Noto Nastaliq Urdu', 'Scheherazade New', serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    min-height: 100vh;
+    direction: rtl;
+  }
+  .header {
+    background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 60%, var(--green-light) 100%);
+    padding: 28px 20px 22px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; left: -40px; right: -40px; bottom: -10px;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .header-bismillah {
+    font-family: 'Scheherazade New', serif;
+    color: var(--gold-light);
+    font-size: 1.15rem;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    opacity: 0.9;
+    position: relative;
+  }
+  .header-title {
+    color: var(--white);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.5;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    position: relative;
+  }
+  .header-line {
+    width: 60px; height: 3px;
+    background: var(--gold);
+    margin: 12px auto 0;
+    border-radius: 2px;
+  }
+  .container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+  }
+  .screen { display: none; }
+  .screen.active { display: block; animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .screen-title { text-align: center; margin-bottom: 22px; }
+  .screen-title h2 { color: var(--green-dark); font-size: 1.25rem; font-weight: 700; }
+  .screen-title .subtitle { color: var(--green-light); font-size: 0.82rem; margin-top: 4px; }
+  .year-badge {
+    display: inline-block;
+    background: var(--cream-dark);
+    color: var(--green-dark);
+    font-size: 0.7rem;
+    border-radius: 6px;
+    padding: 2px 8px;
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+  .back-btn {
+    background: none; border: none;
+    color: var(--green-mid);
+    font-size: 0.85rem; font-family: inherit;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 5px;
+    margin-bottom: 16px; padding: 4px 0;
+    transition: color 0.18s;
+  }
+  .back-btn:hover { color: var(--green-dark); }
+  .cards-grid { display: flex; flex-direction: column; gap: 14px; }
+  .card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 20px 20px 18px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+    border: 2px solid transparent;
+    display: flex; align-items: center;
+    justify-content: space-between; gap: 12px;
+    position: relative; overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute; right: 0; top: 0; bottom: 0;
+    width: 5px; background: var(--green-mid);
+    transition: width 0.2s;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); border-color: var(--green-pale); }
+  .card:hover::before { width: 8px; }
+  .card:active { transform: scale(0.98); }
+  .card.gold-card::before { background: var(--gold); }
+  .card.gold-card:hover { border-color: var(--gold-light); }
+  .card-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; flex-shrink: 0; background: var(--cream);
+  }
+  .card.gold-card .card-icon { background: #fff8e6; }
+  .card-text { flex: 1; text-align: right; }
+  .card-title { font-size: 1.05rem; font-weight: 700; color: var(--green-dark); line-height: 1.4; }
+  .card-desc { font-size: 0.75rem; color: #777; margin-top: 3px; }
+  .card-arrow { color: var(--green-pale); font-size: 1.1rem; flex-shrink: 0; transition: color 0.2s, transform 0.2s; }
+  .card:hover .card-arrow { color: var(--green-mid); transform: translateX(-4px); }
+  .divider { text-align: center; color: var(--gold); font-size: 1rem; margin: 6px 0 2px; letter-spacing: 4px; opacity: 0.6; }
+
+  /* GROUPS */
+  .groups-section { margin-top: 8px; }
+  .groups-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .groups-header h3 { font-size: 0.95rem; color: var(--green-dark); font-weight: 700; }
+  .add-btn {
+    background: var(--green-mid); color: var(--white);
+    border: none; border-radius: 10px; padding: 7px 14px;
+    font-size: 0.8rem; font-family: inherit; cursor: pointer;
+    display: flex; align-items: center; gap: 5px;
+    transition: background 0.18s, transform 0.15s;
+  }
+  .add-btn:hover { background: var(--green-dark); transform: scale(1.03); }
+  .group-item {
+    background: var(--white); border-radius: 13px;
+    padding: 14px 16px; margin-bottom: 10px;
+    box-shadow: 0 2px 10px rgba(26,58,42,0.08);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    border: 1.5px solid var(--cream-dark);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .group-item:hover { border-color: var(--green-pale); box-shadow: var(--shadow); }
+  .group-info { flex: 1; text-align: right; }
+  .group-name { font-size: 0.95rem; font-weight: 600; color: var(--green-dark); }
+  .group-link { font-size: 0.68rem; color: var(--green-light); margin-top: 2px; direction: ltr; text-align: right; word-break: break-all; }
+  .group-actions { display: flex; gap: 6px; flex-shrink: 0; }
+  .btn-open {
+    background: #25D366; color: white; border: none;
+    border-radius: 8px; padding: 6px 11px; font-size: 0.75rem;
+    cursor: pointer; display: flex; align-items: center; gap: 4px;
+    transition: background 0.18s; font-family: inherit;
+    text-decoration: none;
+  }
+  .btn-open:hover { background: #1da851; }
+  .btn-edit {
+    background: var(--cream-dark); color: var(--green-dark);
+    border: none; border-radius: 8px; padding: 6px 9px;
+    font-size: 0.75rem; cursor: pointer; transition: background 0.18s; font-family: inherit;
+  }
+  .btn-edit:hover { background: #e0d4b0; }
+  .btn-del {
+    background: #ffeaea; color: #c0392b;
+    border: none; border-radius: 8px; padding: 6px 9px;
+    font-size: 0.75rem; cursor: pointer; transition: background 0.18s; font-family: inherit;
+  }
+  .btn-del:hover { background: #ffd0d0; }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+    z-index: 100; display: none; align-items: center;
+    justify-content: center; padding: 20px; backdrop-filter: blur(2px);
+  }
+  .modal-overlay.active { display: flex; }
+  .modal {
+    background: var(--white); border-radius: 20px;
+    padding: 28px 24px; width: 100%; max-width: 400px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    animation: modalIn 0.25s ease;
+  }
+  @keyframes modalIn {
+    from { opacity:0; transform: scale(0.92) translateY(20px); }
+    to { opacity:1; transform: scale(1) translateY(0); }
+  }
+  .modal-title { color: var(--green-dark); font-size: 1.05rem; font-weight: 700; margin-bottom: 20px; text-align: center; }
+  .form-group { margin-bottom: 14px; }
+  .form-label { display: block; font-size: 0.82rem; color: var(--text-mid); margin-bottom: 6px; font-weight: 600; }
+  .form-input {
+    width: 100%; padding: 10px 13px;
+    border: 1.5px solid var(--cream-dark); border-radius: 10px;
+    font-size: 0.88rem; font-family: inherit; direction: rtl;
+    color: var(--text-dark); background: var(--cream);
+    transition: border-color 0.18s; outline: none;
+  }
+  .form-input:focus { border-color: var(--green-light); background: white; }
+  .modal-btns { display: flex; gap: 10px; margin-top: 20px; flex-direction: row-reverse; }
+  .btn-save {
+    flex: 1; background: var(--green-mid); color: white;
+    border: none; border-radius: 11px; padding: 11px;
+    font-size: 0.92rem; font-family: inherit; cursor: pointer; font-weight: 600;
+    transition: background 0.18s;
+  }
+  .btn-save:hover { background: var(--green-dark); }
+  .btn-cancel {
+    flex: 1; background: var(--cream-dark); color: var(--text-mid);
+    border: none; border-radius: 11px; padding: 11px;
+    font-size: 0.92rem; font-family: inherit; cursor: pointer; transition: background 0.18s;
+  }
+  .btn-cancel:hover { background: #e0d4b0; }
+  .empty-state { text-align: center; padding: 32px 20px; color: #aaa; }
+  .empty-state .empty-icon { font-size: 2.5rem; margin-bottom: 10px; }
+  .empty-state p { font-size: 0.85rem; line-height: 1.8; }
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: var(--green-pale); border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-bismillah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+  <div class="header-title">آن لائن تخصص فی الافتاء</div>
+  <div class="header-line"></div>
+</div>
+
+<div class="container">
+
+  <!-- HOME -->
+  <div class="screen active" id="screen-home">
+    <div class="screen-title">
+      <h2>سال منتخب کریں</h2>
+      <div class="subtitle">کلاس کا سال منتخب فرمائیں</div>
+    </div>
+    <div class="cards-grid">
+      <div class="card" onclick="goTo('screen-year1')">
+        <div class="card-icon">📗</div>
+        <div class="card-text">
+          <div class="card-title">سال اول</div>
+          <div class="card-desc">خلاصہ جات اور تمرین افتاء</div>
+        </div>
+        <div class="card-arrow">◀</div>
+      </div>
+      <div class="divider">✦ ✦ ✦</div>
+      <div class="card gold-card" onclick="goTo('screen-year2')">
+        <div class="card-icon">📘</div>
+        <div class="card-text">
+          <div class="card-title">سال دوم</div>
+          <div class="card-desc">خلاصہ جات اور تمرین افتاء</div>
+        </div>
+        <div class="card-arrow">◀</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- YEAR 1 -->
+  <div class="screen" id="screen-year1">
+    <button class="back-btn" onclick="goTo('screen-home')">▶ واپس</button>
+    <div class="year-badge">سال اول</div>
+    <div class="screen-title"><h2>آپشن منتخب کریں</h2></div>
+    <div class="cards-grid">
+      <div class="card" onclick="goTo('screen-y1-khulasa')">
+        <div class="card-icon">📋</div>
+        <div class="card-text">
+          <div class="card-title">خلاصہ جات</div>
+          <div class="card-desc">سال اول کے مضامین کے خلاصے</div>
+        </div>
+        <div class="card-arrow">◀</div>
+      </div>
+      <div class="card" onclick="goTo('screen-y1-tamreen')">
+        <div class="card-icon">✏️</div>
+        <div class="card-text">
+          <div class="card-title">تمرین افتاء</div>
+          <div class="card-desc">سال اول کے تمرین گروپس</div>
+        </div>
+        <div class="card-arrow">◀</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- YEAR 2 -->
+  <div class="screen" id="screen-year2">
+    <button class="back-btn" onclick="goTo('screen-home')">▶ واپس</button>
+    <div class="year-badge">سال دوم</div>
+    <div class="screen-title"><h2>آپشن منتخب کریں</h2></div>
+    <div class="cards-grid">
+      <div class="card gold-card" onclick="goTo('screen-y2-khulasa')">
+        <div class="card-icon">📋</div>
+        <div class="card-text">
+          <div class="card-title">خلاصہ جات</div>
+          <div class="card-desc">سال دوم کے مضامین کے خلاصے</div>
+        </div>
+        <div class="card-arrow">◀</div>
+      </div>
+      <div class="card gold-card" onclick="goTo('screen-y2-tamreen')">
+        <div class="card-icon">✏️</div>
+        <div class="card-text">
+          <div class="card-title">تمرین افتاء</div>
+          <div class="card-desc">سال دوم کے تمرین گروپس</div>
+        </div>
+        <div class="card-arrow">◀</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Y1 KHULASA -->
+  <div class="screen" id="screen-y1-khulasa">
+    <button class="back-btn" onclick="goTo('screen-year1')">▶ واپس</button>
+    <div class="year-badge">سال اول — خلاصہ جات</div>
+    <div class="screen-title"><h2>مضمون منتخب کریں</h2></div>
+    <div class="cards-grid">
+      <div class="card" onclick="goTo('screen-groups','y1_usool')">
+        <div class="card-icon">⚖️</div>
+        <div class="card-text">
+          <div class="card-title">اصول افتاء</div>
+          <div class="card-desc">WhatsApp گروپ</div>
+        </div>
+        <div class="card-arrow">◀</div>
+      </div>
+      <div class="card" onclick="goTo('screen-groups','y1_uqood')">
+        <div class="card-icon">📜</div>
+        <div class="card-text">
+          <div class="card-title">شرح عقود</div>
+          <div class="card-desc">WhatsApp گروپ</div>
+        </div>
+        <div class="card-arrow">◀</div>
+      </div>
+      <div class="card" onclick="goTo('screen-groups','y1_qawaid')">
+        <div class="card-icon">🏪</div>
+        <div class="card-text">
+          <div class="card-title">قواعد فقہ البیوع</div>
+          <div class="card-desc">WhatsApp گروپ</div>
+        </div>
+        <div class="card-arrow">◀</div>
+      </div>
+      <div class="card" onclick="goTo('screen-groups','y1_siraji')">
+        <div class="card-icon">📖</div>
+        <div class="card-text">
+          <div class="card-title">سراجی فی المیراث</div>
+          <div class="card-desc">WhatsApp گروپ</div>
+        </div>
+        <div class="card-arrow">◀</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Y1 TAMREEN -->
+  <div class="screen" id="screen-y1-tamreen">
+    <button class="back-btn" onclick="goTo('screen-year1')">▶ واپس</button>
+    <div class="year-badge">سال اول — تمرین افتاء</div>
+    <div class="groups-section">
+      <div class="groups-header">
+        <h3>تمرین افتاء گروپس</h3>
+        <button class="add-btn" onclick="openModal('y1_tamreen')">+ شامل کریں</button>
+      </div>
+      <div id="list-y1_tamreen"></div>
+    </div>
+  </div>
+
+  <!-- Y2 KHULASA -->
+  <div class="screen" id="screen-y2-khulasa">
+    <button class="back-btn" onclick="goTo('screen-year2')">▶ واپس</button>
+    <div class="year-badge">سال دوم — خلاصہ جات</div>
+    <div class="screen-title"><h2>مضمون منتخب کریں</h2></div>
+    <div class="cards-grid">
+      <div class="card gold-card" onclick="goTo('screen-groups','y2_mayeer')">
+        <div class="card-icon">📗</div>
+        <div class="card-text">
+          <div class="card-title">المعاییر الشرعیہ</div>
+          <div class="card-desc">WhatsApp گروپ</div>
+        </div>
+        <div class="card-arrow">◀</div>
+      </div>
+      <div class="card gold-card" onclick="goTo('screen-groups','y2_muqaddima')">
+        <div class="card-icon">📚</div>
+        <div class="card-text">
+          <div class="card-title">مقدمہ شامی</div>
+          <div class="card-desc">WhatsApp گروپ</div>
+        </div>
+        <div class="card-arrow">◀</div>
+      </div>
+      <div class="card gold-card" onclick="goTo('screen-groups','y2_buhooth')">
+        <div class="card-icon">🔍</div>
+        <div class="card-text">
+          <div class="card-title">بحوث فی قضایا فقہیہ</div>
+          <div class="card-desc">WhatsApp گروپ</div>
+        </div>
+        <div class="card-arrow">◀</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Y2 TAMREEN -->
+  <div class="screen" id="screen-y2-tamreen">
+    <button class="back-btn" onclick="goTo('screen-year2')">▶ واپس</button>
+    <div class="year-badge">سال دوم — تمرین افتاء</div>
+    <div class="groups-section">
+      <div class="groups-header">
+        <h3>تمرین افتاء گروپس</h3>
+        <button class="add-btn" onclick="openModal('y2_tamreen')">+ شامل کریں</button>
+      </div>
+      <div id="list-y2_tamreen"></div>
+    </div>
+  </div>
+
+  <!-- GROUPS SCREEN -->
+  <div class="screen" id="screen-groups">
+    <button class="back-btn" id="groups-back-btn" onclick="groupsBack()">▶ واپس</button>
+    <div class="year-badge" id="groups-badge">—</div>
+    <div class="groups-section">
+      <div class="groups-header">
+        <h3 id="groups-title">گروپس</h3>
+        <button class="add-btn" onclick="openModalCurrent()">+ شامل کریں</button>
+      </div>
+      <div id="groups-container"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <div class="modal-title" id="modal-title">نیا گروپ شامل کریں</div>
+    <div class="form-group">
+      <label class="form-label">گروپ کا نام</label>
+      <input class="form-input" type="text" id="input-name" placeholder="مثلاً: مفتی محمد عالمگیر صاحب">
+    </div>
+    <div class="form-group">
+      <label class="form-label">WhatsApp لنک</label>
+      <input class="form-input" type="url" id="input-link" placeholder="https://chat.whatsapp.com/..." dir="ltr">
+    </div>
+    <div class="modal-btns">
+      <button class="btn-save" onclick="saveGroup()">محفوظ کریں</button>
+      <button class="btn-cancel" onclick="closeModal()">منسوخ</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== BUILT-IN DATA FROM GOOGLE SHEET =====
+const BUILTIN = {
+  y1_usool:     [{ name: 'اصول افتاء', link: 'https://chat.whatsapp.com/CCDe2S5H83nBlF3yaHdRL0' }],
+  y1_uqood:     [{ name: 'شرح عقود', link: 'https://chat.whatsapp.com/KUUqYIAdN6U43nYVEhXZBE' }],
+  y1_qawaid:    [{ name: 'قواعد فقہ البیوع', link: 'https://chat.whatsapp.com/J9CNJQwxQ3kDMmLZiIA43t' }],
+  y1_siraji:    [{ name: 'سراجی فی المیراث', link: 'https://chat.whatsapp.com/JyN3ZQ5vhNf2TTGX6kLSRw' }],
+  y1_tamreen: [
+    { name: 'مفتی محمد عالمگیر صاحب', link: 'https://chat.whatsapp.com/FcigVlxfwH1Hv3hMmQqMeS' },
+    { name: 'مفتی ھارون محمود صاحب',  link: 'https://chat.whatsapp.com/JkHCTABfde31xwTh8FE639' },
+    { name: 'مفتی خالد محمود صاحب',   link: 'https://chat.whatsapp.com/JvDcnfaIgcsD2OwlldUC8p' },
+    { name: 'مفتی سفیان فاروق صاحب',  link: 'https://chat.whatsapp.com/H5x95vBqA6u80un6R4w73i' },
+    { name: 'مفتی محمد تنصیر صاحب',   link: 'https://chat.whatsapp.com/BUbCSKL8eJJ6Yc6tChB87w' },
+    { name: 'مفتی محمد ابوبکر صاحب',  link: 'https://chat.whatsapp.com/J1nVZ01X6Cw5wEBTomam3E' },
+  ],
+  y2_mayeer:    [{ name: 'المعاییر الشرعیہ', link: 'https://chat.whatsapp.com/LkEXVTWhlkFAhIhIfxgRWu' }],
+  y2_muqaddima: [{ name: 'مقدمہ شامی', link: 'https://chat.whatsapp.com/LbGjOwMfSvFFnirGhqzst2' }],
+  y2_buhooth:   [{ name: 'بحوث فی قضایا فقہیہ', link: 'https://chat.whatsapp.com/Lg780al9kjm3J3cYPQjrUS' }],
+  y2_tamreen: [
+    { name: 'مفتی محمد عالمگیر صاحب', link: 'https://chat.whatsapp.com/FcigVlxfwH1Hv3hMmQqMeS' },
+    { name: 'مفتی ھارون محمود صاحب',  link: 'https://chat.whatsapp.com/Fv8Y9M0NHOmHO2Tx14rNKt' },
+    { name: 'مفتی خالد محمود صاحب',   link: 'https://chat.whatsapp.com/JvDcnfaIgcsD2OwlldUC8p' },
+    { name: 'مفتی سفیان فاروق صاحب',  link: 'https://chat.whatsapp.com/Gd5T4s2zZPDFavpr2lcg3Z' },
+    { name: 'مفتی محمد تنصیر صاحب',   link: 'https://chat.whatsapp.com/BUbCSKL8eJJ6Yc6tChB87w' },
+    { name: 'مفتی محمد ابوبکر صاحب',  link: 'https://chat.whatsapp.com/EWyqjc4TOhkDYZl7frl00h' },
+  ],
+};
+
+const LABELS = {
+  y1_usool:     { title: 'اصول افتاء',           badge: 'سال اول — اصول افتاء',           back: 'screen-y1-khulasa' },
+  y1_uqood:     { title: 'شرح عقود',             badge: 'سال اول — شرح عقود',             back: 'screen-y1-khulasa' },
+  y1_qawaid:    { title: 'قواعد فقہ البیوع',     badge: 'سال اول — قواعد فقہ البیوع',     back: 'screen-y1-khulasa' },
+  y1_siraji:    { title: 'سراجی فی المیراث',     badge: 'سال اول — سراجی فی المیراث',     back: 'screen-y1-khulasa' },
+  y1_tamreen:   { title: 'تمرین افتاء',           badge: 'سال اول — تمرین افتاء',           back: 'screen-year1' },
+  y2_mayeer:    { title: 'المعاییر الشرعیہ',     badge: 'سال دوم — المعاییر الشرعیہ',     back: 'screen-y2-khulasa' },
+  y2_muqaddima: { title: 'مقدمہ شامی',           badge: 'سال دوم — مقدمہ شامی',           back: 'screen-y2-khulasa' },
+  y2_buhooth:   { title: 'بحوث فی قضایا فقہیہ', badge: 'سال دوم — بحوث فی قضایا فقہیہ', back: 'screen-y2-khulasa' },
+  y2_tamreen:   { title: 'تمرین افتاء',           badge: 'سال دوم — تمرین افتاء',           back: 'screen-year2' },
+};
+
+// ===== STORAGE (extra groups added by user) =====
+function loadExtra() {
+  try { return JSON.parse(localStorage.getItem('takhassus_extra') || '{}'); } catch(e) { return {}; }
+}
+function saveExtra(d) { localStorage.setItem('takhassus_extra', JSON.stringify(d)); }
+
+let extraData = loadExtra();
+let currentKey = null;
+let editingIndex = null; // index within extra array only
+
+function getGroups(key) {
+  return [...(BUILTIN[key] || []), ...(extraData[key] || [])];
+}
+function getExtraGroups(key) { return extraData[key] || []; }
+
+// ===== NAVIGATION =====
+function goTo(screenId, key) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(screenId).classList.add('active');
+  window.scrollTo(0,0);
+
+  if (screenId === 'screen-groups' && key) {
+    currentKey = key;
+    const info = LABELS[key];
+    document.getElementById('groups-badge').textContent = info.badge;
+    document.getElementById('groups-title').textContent = info.title + ' گروپس';
+    renderGroups('groups-container', key);
+  }
+  if (screenId === 'screen-y1-tamreen') renderGroups('list-y1_tamreen', 'y1_tamreen');
+  if (screenId === 'screen-y2-tamreen') renderGroups('list-y2_tamreen', 'y2_tamreen');
+}
+
+function groupsBack() {
+  goTo(LABELS[currentKey]?.back || 'screen-home');
+}
+function openModalCurrent() { openModal(currentKey); }
+
+// ===== RENDER =====
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function renderGroups(containerId, key) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  const builtin = BUILTIN[key] || [];
+  const extra = extraData[key] || [];
+  const all = [...builtin, ...extra];
+
+  if (all.length === 0) {
+    el.innerHTML = `<div class="empty-state"><div class="empty-icon">💬</div><p>ابھی کوئی گروپ شامل نہیں<br>اوپر بٹن دبائیں</p></div>`;
+    return;
+  }
+
+  let html = '';
+  all.forEach((g, i) => {
+    const isBuiltin = i < builtin.length;
+    const extraIdx = i - builtin.length;
+    html += `<div class="group-item">
+      <div class="group-info">
+        <div class="group-name">${esc(g.name)}</div>
+        ${g.link ? `<div class="group-link">${esc(g.link)}</div>` : ''}
+      </div>
+      <div class="group-actions">
+        ${g.link ? `<a class="btn-open" href="${esc(g.link)}" target="_blank">🟢 کھولیں</a>` : ''}
+        ${!isBuiltin ? `<button class="btn-edit" onclick="editGroup('${key}',${extraIdx})">✏️</button>` : ''}
+        ${!isBuiltin ? `<button class="btn-del" onclick="deleteGroup('${key}',${extraIdx})">🗑️</button>` : ''}
+      </div>
+    </div>`;
+  });
+  el.innerHTML = html;
+}
+
+// ===== MODAL =====
+let modalKey = null;
+
+function openModal(key) {
+  modalKey = key; editingIndex = null;
+  document.getElementById('modal-title').textContent = 'نیا گروپ شامل کریں';
+  document.getElementById('input-name').value = '';
+  document.getElementById('input-link').value = '';
+  document.getElementById('modal-overlay').classList.add('active');
+  setTimeout(() => document.getElementById('input-name').focus(), 100);
+}
+
+function editGroup(key, idx) {
+  const g = (extraData[key] || [])[idx];
+  if (!g) return;
+  modalKey = key; editingIndex = idx;
+  document.getElementById('modal-title').textContent = 'گروپ میں ترمیم کریں';
+  document.getElementById('input-name').value = g.name;
+  document.getElementById('input-link').value = g.link || '';
+  document.getElementById('modal-overlay').classList.add('active');
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('active');
+  editingIndex = null;
+}
+
+function saveGroup() {
+  const name = document.getElementById('input-name').value.trim();
+  const link = document.getElementById('input-link').value.trim();
+  if (!name) { document.getElementById('input-name').focus(); return; }
+  if (!extraData[modalKey]) extraData[modalKey] = [];
+  if (editingIndex !== null) {
+    extraData[modalKey][editingIndex] = { name, link };
+  } else {
+    extraData[modalKey].push({ name, link });
+  }
+  saveExtra(extraData);
+  closeModal();
+  reRender(modalKey);
+}
+
+function deleteGroup(key, idx) {
+  if (!confirm('کیا آپ واقعی اس گروپ کو حذف کرنا چاہتے ہیں؟')) return;
+  extraData[key].splice(idx, 1);
+  saveExtra(extraData);
+  reRender(key);
+}
+
+function reRender(key) {
+  if (key === currentKey) renderGroups('groups-container', key);
+  if (key === 'y1_tamreen') renderGroups('list-y1_tamreen', key);
+  if (key === 'y2_tamreen') renderGroups('list-y2_tamreen', key);
+}
+
+document.getElementById('modal-overlay').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+</script>
+</body>
+</html>
